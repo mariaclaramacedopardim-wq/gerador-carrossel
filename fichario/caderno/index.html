@@ -614,7 +614,7 @@ ul.conf li .flag{min-width:92px;text-align:center;margin-top:2px}
 ul.conf li.erro span:last-child{padding-left:10px;border-left:2px solid var(--accent)}
 ul.conf li.kcl{background:var(--paper);padding:10px;margin:0 -10px;border-top:2px solid var(--accent)}
 @media (max-width:700px){ul.conf li{grid-template-columns:minmax(0,1fr)}ul.conf li .flag{justify-self:start;min-width:0}}
-.rs-ess{margin-top:8px}.rs-ess ul{margin-top:6px}
+ul.sub{margin:6px 0 2px;padding-left:1.1em;display:grid;gap:3px;font-size:.92em}ul.sub li::marker{color:var(--rule)}ul.conf li ul.sub{list-style:disc}ul.conf ul.sub li{display:list-item;padding:0;margin:0;border:0;background:none;font-size:inherit}ul.sub li span{border:0;padding:0}.rs-ess{margin-top:8px}.rs-ess ul{margin-top:6px}
 
 /* ===== Trilhas de questões ===== */
 nav.tabs a:nth-child(n+9){--tab:var(--t8)}
@@ -1945,6 +1945,74 @@ const RESUMOS = [
 {
 "tag": "ptbr",
 "x": "Em Portugal: <b>lesão renal aguda (LRA)</b> é o termo corrente; \"EAS\" (Brasil) = <b>urina tipo II / sumária de urina</b> (Portugal). \"Ureia\" igual; \"creatinina\" igual.",
+"key": false
+}
+],
+"repeat": false
+},
+{
+"id": "2026-11-30_antibioticoterapia-completa",
+"date": "2026-11-30",
+"title": "Antibioticoterapia completa",
+"aula": "Antibioticoterapia (MIAPS), resumo de 42 páginas",
+"tema": "MIAPS · item 3 do FOCO (espectro por foco, escalonar e descalonar). Toca também os itens 4 (ITU), 5 (pele e partes moles) e o bloco sepse. Na prova, o bloco infecção/ATB/sepse vale cerca de 25%.",
+"essTitle": "O essencial",
+"ess": [
+"<b>Seis perguntas antes de prescrever:</b><ul class=\"sub\"><li>É bacteriana?</li><li>Qual o foco?</li><li>Qual a gravidade? (choque séptico: antibiótico em até 1 h)</li><li>Há risco de MDR? (ATB EV em 90 dias, internação de 5 dias ou mais, diálise, colonização conhecida)</li><li>Quem é o paciente?</li><li>Colheu culturas?</li></ul>",
+"<b>Fluxo:</b> empírico largo, reavaliar em 48–72 h, descalonar pela cultura, trocar EV por VO, parar no tempo certo.",
+"<b>PK/PD:</b><ul class=\"sub\"><li>Betalactâmico é tempo-dependente: usar infusão estendida.</li><li>Aminoglicosídeo é pico-dependente: dose única diária.</li><li>Vancomicina se guia por AUC 400–600.</li><li><b>A 1ª dose é sempre cheia.</b> O ajuste renal começa na manutenção, pelo ClCr (Cockcroft-Gault).</li></ul>",
+"<b>Pegadinhas de espectro:</b><ul class=\"sub\"><li>Cefalosporina não pega Listeria, atípicos, MRSA (exceto ceftarolina) nem Enterococo (\"LAME\").</li><li>Ertapenem não pega Acinetobacter, Pseudomonas nem Enterococo.</li><li>Polimixina não pega Proteus, Serratia, Morganella, Providencia nem Burkholderia.</li><li>Tigeciclina não pega Pseudomonas, Proteus nem Providencia.</li><li>Daptomicina não trata pneumonia.</li></ul>",
+"<b>Multirresistentes:</b><ul class=\"sub\"><li>ESBL: carbapenêmico (no MERINO, pip-tazo foi pior).</li><li>AmpC (\"HECKYes\"): cefepime.</li><li>KPC: ceftazidima-avibactam.</li><li>NDM: caz-avi + aztreonam.</li><li>CRAB: polimixina + ampicilina-sulbactam em dose alta.</li><li>Stenotrophomonas: SMX-TMP.</li><li>MRSA: vanco, linezolida ou dapto.</li><li>VRE: linezolida ou dapto.</li><li>C. difficile: vanco VO ou fidaxomicina.</li></ul>",
+"<b>Durações curtas:</b><ul class=\"sub\"><li>PAC: 5 dias.</li><li>PAH/PAV: 7.</li><li>Pielonefrite: 5–7.</li><li>Bacteremia por gram −: 7 (BALANCE).</li><li>Celulite: 5–6.</li><li>Abdome com foco controlado: 4 (STOP-IT).</li><li>S. aureus no sangue: 14 dias ou mais.</li><li>Endocardite: 4–6 semanas.</li><li>Osteomielite: 6 semanas.</li><li>C. difficile: 10 dias.</li></ul>",
+"<b>Interações que matam:</b><ul class=\"sub\"><li>Carbapenêmico + valproato: convulsão.</li><li>Linezolida + ISRS: síndrome serotoninérgica.</li><li>Claritromicina + estatina, colchicina ou BCC.</li><li>SMX-TMP + IECA/espironolactona: hipercalemia.</li><li>SMX-TMP + metotrexato.</li></ul>",
+"<b>Populações:</b><ul class=\"sub\"><li>Criança: sem ceftriaxona no RN, sem sulfa antes de 2 meses, sem tetraciclina antes de 8 anos (a doxiciclina por 21 dias ou menos é permitida, por exemplo na febre maculosa).</li><li>Gestante: betalactâmicos são a base.</li><li>Idoso: a creatinina \"normal\" engana.</li></ul>",
+"<b>Prescrições prontas:</b> PAC na enfermaria, pielonefrite, choque abdominal, celulite, meningite acima de 50 anos, C. difficile, neutropenia febril, bacteremia por MSSA, KPC e profilaxia cirúrgica (cefazolina 2 g, ou 3 g se 120 kg ou mais, 30–60 min antes; repetir a cada 4 h)."
+],
+"confIntro": "",
+"conf": [
+{
+"tag": "ok",
+"x": "<b>Confere</b> com várias fontes:<ul class=\"sub\"><li>IDSA AMR Guidance 2024/2026 (a atualização de 2026 existe, publicada em ago/2026).</li><li>SSC 2026 (existe, publicada em 2026).</li><li>IDSA cUTI 2025.</li><li>ATS 2025 (PAC).</li><li>ESC 2023.</li><li>IDSA/SHEA 2021 (C. difficile).</li><li>MERINO, BALANCE, STOP-IT e PALACE.</li><li>Doses e ajuste renal batem com as bulas e o Sanford.</li></ul>",
+"key": false
+},
+{
+"tag": "erro",
+"x": "<b>\"AHA 2015 (atualização 2023 em profilaxia)\":</b> a atualização da AHA sobre profilaxia de endocardite é de <b>2021</b> (Wilson et al., Circulation 2021). O conteúdo está certo: amoxicilina 2 g VO 30–60 min antes, só no alto risco.",
+"key": false
+},
+{
+"tag": "diverge",
+"x": "<b>Gonorreia:</b> o resumo traz ceftriaxona 500 mg IM em dose única (CDC 2020). O <b>PCDT IST do Ministério da Saúde</b> usa ceftriaxona 500 mg IM <b>+ azitromicina 1 g VO</b>. Numa prova brasileira, cite o PCDT.",
+"key": false
+},
+{
+"tag": "diverge",
+"x": "<b>Amoxicilina na mononucleose, \"rash em até 80–100%\":</b> esse número vem de séries antigas. Estudos recentes mostram cerca de 30%. A mensagem continua valendo: não é alergia verdadeira.",
+"key": false
+},
+{
+"tag": "conferir",
+"x": "<b>SSC 2026, \"infusão prolongada (forte)\":</b> na SSC 2021 era recomendação <b>fraca</b>. Confira a força no texto de 2026 antes de usar \"forte\" numa resposta discursiva.",
+"key": false
+},
+{
+"tag": "conferir",
+"x": "<b>SBI 2024 \"(consulta pública)\":</b> é o próprio resumo que avisa que o documento não é versão final. Use-o como orientação brasileira, citando a CCIH e o antibiograma local.",
+"key": false
+},
+{
+"tag": "conferir",
+"x": "<b>Disponibilidade no Brasil:</b> sulbactam-durlobactam não está disponível, e cefiderocol, aztreonam-avibactam e fidaxomicina têm acesso restrito. O próprio resumo já aponta isso.",
+"key": false
+},
+{
+"tag": "desatualizado",
+"x": "Em relação ao mapa mental de 27/11, este texto acrescenta:<ul class=\"sub\"><li>PENFAST e o desrotulamento de alergia.</li><li>Tabela de ajuste renal e hepático.</li><li>Pediatria, gestação e lactação, e idosos.</li><li>Prescrições em formato hospitalar.</li><li>Profilaxia cirúrgica.</li><li>Neutropenia febril (MASCC).</li><li>Classificação AWaRe.</li></ul>",
+"key": false
+},
+{
+"tag": "ptbr",
+"x": "Termos de Portugal:<ul class=\"sub\"><li><b>antibioterapia</b></li><li><b>infeção</b> (sem \"c\")</li><li>CCIH = <b>PPCIRA/GCL-PPCIRA</b></li><li>ClCr = <b>depuração da creatinina</b></li><li>SF 0,9% = <b>soro fisiológico / NaCl 0,9%</b></li><li>\"teste de provocação\" = <b>prova de provocação</b></li><li>Os nomes das moléculas são iguais (exceto <b>amoxicilina + ácido clavulânico</b>, que em Portugal se diz assim, por extenso).</li></ul>",
 "key": false
 }
 ],
