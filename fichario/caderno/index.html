@@ -596,7 +596,7 @@ table.pt th{text-align:left;font-size:.6rem;letter-spacing:.14em;text-transform:
 table.pt td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
 /* ===== Resumos ===== */
 .flag.ptbr{color:var(--muted);border-style:dotted}
-.flag.ok{color:var(--muted);border-color:var(--line)}
+.flag.nota{color:var(--accent);background:var(--paper)}.flag.ok{color:var(--muted);border-color:var(--line)}
 .key-call{margin:0 0 26px;padding:22px 24px!important;border:0;border-left:4px solid var(--accent);background:var(--paper);display:grid;gap:8px;justify-items:start}
 .key-call h3{margin:0;font-family:var(--display);font-weight:400;font-size:1.7rem;line-height:1.1}
 .key-call p{margin:0;font-size:.95rem;max-width:80ch}
@@ -2019,6 +2019,95 @@ const RESUMOS = [
 "repeat": false
 },
 {
+"id": "2026-12-01_antibioticoterapia-modo-feynman",
+"date": "2026-12-01",
+"title": "Antibioticoterapia: modo Feynman",
+"aula": "Antibioticoterapia (MIAPS), versão \"explicada para criança\" (37 p.) feita pela Maria no Claude. O próprio PDF a apresenta como a base do \"Antibioticoterapia completa\": a parte 1 traz os conceitos e a parte 2 percorre as classes uma a uma. Doses e detalhes ficam no completão.",
+"tema": "MIAPS · item 3 do FOCO (antibioticoterapia) · prova: bloco infecção/ATB/sepse (~25%)",
+"essTitle": "O essencial (as imagens que ficam)",
+"ess": [
+"<b>Bactéria = casinha:</b><ul class=\"sub\"><li>Muro = parede: os betalactâmicos e a vanco a derrubam.</li><li>Cerca = membrana: a polimixina (gram −) e a dapto (gram +) a furam.</li><li>Cozinha = ribossomo: \"Compre AT 30, venda CCEL a 50\".</li><li>Livro de receitas = DNA: quinolona e metronidazol.</li><li>Ingrediente = folato: SMX-TMP.</li><li>O gram − usa \"capa de chuva\" (membrana externa), que barra a vancomicina. O atípico é uma casa sem muro, por isso o betalactâmico não funciona.</li></ul>",
+"<b>Bactericida × bacteriostático:</b> \"chinelo × castigo\". Mate (use bactericida) em válvula, cérebro, paciente sem neutrófilo e osso.",
+"<b>Tempo × pico:</b> o betalactâmico é um regador (infusão estendida); o aminoglicosídeo é o Mike Tyson (1 soco por dia); a vanco \"soma o dia\" (AUC).",
+"<b>Espectro = rede de pesca:</b> a rede larga cria superbactéria. Por isso existe a escada AWaRe (Access → Watch → Reserve): sobe só se precisar e desce logo que puder.",
+"<b>Resistência:</b><ul class=\"sub\"><li>Tesoura = betalactamase.</li><li>Fechadura nova = PBP2a no MRSA, D-Ala-D-Lac no VRE.</li><li>Bomba = efluxo.</li><li>Porta trancada = porina.</li><li>Guarda-costas = clavulanato, tazobactam ou avibactam.</li></ul>",
+"<b>Cartinhas de vilão:</b><ul class=\"sub\"><li>ESBL: carbapenêmico.</li><li>KPC: caz-avi.</li><li>NDM: caz-avi + aztreonam.</li><li>Acinetobacter: polimixina + sulbactam.</li><li>MRSA: vanco, linezolida ou dapto.</li><li>VRE: linezolida ou dapto.</li></ul>",
+"<b>Bairros:</b><ul class=\"sub\"><li>Pulmão: pneumococo.</li><li>Bexiga: E. coli.</li><li>Pele: estrepto sem pus, estafilo com pus.</li><li>Cérebro: pneumococo e meningococo (+ Listeria).</li><li>Barriga: E. coli + B. fragilis.</li></ul>",
+"<b>Detetive:</b> prende todos (empírico, com culturas antes), ouve a testemunha (cultura em 48–72 h), solta os inocentes (descalona) e não deixa preso demais (duração curta).",
+"<b>Rim = ralo:</b> a 1ª enchida é sempre cheia. Ralo entupido: fecha a torneira. Sepse: a banheira fica maior. A creatinina do idoso mente.",
+"<b>Alergia:</b> 9 em cada 10 são alarme falso. Ceftazidima e aztreonam são \"gêmeos\" (mesma cadeia lateral).",
+"<b>Intestino = jardim:</b> antibiótico demais deixa a erva daninha crescer (C. difficile). Tratar com vanco VO ou fidaxomicina e lavar as mãos com água e sabão."
+],
+"confIntro": "",
+"conf": [
+{
+"tag": "ok",
+"x": "É coerente com o \"Antibioticoterapia completa\" e com as mesmas diretrizes. Os mecanismos, as pegadinhas de espectro, os tratamentos de MDR, o C. difficile (IDSA/SHEA 2021) e as populações especiais conferem.",
+"key": false
+},
+{
+"tag": "diverge",
+"x": "<b>\"Rash da amoxicilina na mononucleose: quase todo mundo tem\":</b> esse número vem de séries antigas. Estudos atuais mostram cerca de 30%. O ponto da prova continua: não é alergia verdadeira.",
+"key": false
+},
+{
+"tag": "diverge",
+"x": "<b>PENFAST \"3 = baixo risco\":</b> o corte certo é <b>menos de 3 pontos</b> = baixo risco. O sinal \"&lt;\" provavelmente se perdeu na extração do PDF, então confira no original.",
+"key": false
+},
+{
+"tag": "conferir",
+"x": "Este texto é didático e não traz doses. Para prescrição e para a prova, use o completão e o protocolo da CCIH.",
+"key": false
+},
+{
+"tag": "ptbr",
+"x": "Termos de Portugal:<ul class=\"sub\"><li><b>antibioterapia</b></li><li><b>infeção</b></li><li>CCIH = <b>PPCIRA</b></li><li>\"pegar\" (cobrir) a bactéria = <b>cobrir/ter atividade contra</b>, porque \"pegar\" soa coloquial em Portugal</li><li>\"ralo\" da banheira = <b>ralo</b> também, igual</li></ul>",
+"key": false
+}
+],
+"repeat": false
+},
+{
+"id": "2026-12-01_mapa-mental-antibioticos-essenciais",
+"date": "2026-12-01",
+"title": "Mapa mental: antibióticos essenciais",
+"aula": "Antibioticoterapia (MIAPS)",
+"tema": "MIAPS · item 3 do FOCO (antibioticoterapia). Também toca os itens 4 (ITU) e 5 (pele) e o bloco sepse.",
+"essTitle": "O essencial",
+"ess": [
+"<b>Degrau 1 (Access, VO, ambulatório):</b> penicilinas, cefalosporinas de 1ª–2ª, macrolídeos, tetraciclinas, SMX-TMP, metronidazol, clindamicina, nitrofurantoína/fosfomicina.",
+"<b>Degrau 2 (Watch, internação):</b> cefalosporinas de 3ª–4ª, quinolonas, aminoglicosídeos, pip-tazo, carbapenêmicos, vancomicina.",
+"<b>Degrau 3 (Reserve, só com CCIH):</b> linezolida, daptomicina, tigeciclina, polimixinas, novos betalactâmicos (ceftarolina, caz-avi, C/T, cefiderocol).",
+"<b>Onde mora cada bactéria:</b><ul class=\"sub\"><li>Meninges: pneumococo, meningococo (Listeria nos extremos).</li><li>PAC: pneumococo.</li><li>PAH/PAV: Pseudomonas, KPC, Acinetobacter, MRSA.</li><li>Urina: E. coli (75–95%).</li><li>Pele: estrepto e S. aureus.</li><li>Osso: S. aureus.</li><li>Endocardite: S. aureus (nº 1), viridans, Enterococo.</li><li>Cateter: estafilo coagulase-negativo, S. aureus.</li><li>IST: gonococo, clamídia, Treponema.</li></ul>",
+"<b>Tabelas \"trata com…\":</b><ul class=\"sub\"><li>Faringite: benzatina 1.200.000 UI ou amoxicilina 10 dias.</li><li>PAC: amoxicilina 1 g 8/8 h; na enfermaria, ceftriaxona + azitromicina por 5 dias.</li><li>Cistite: nitrofurantoína 5 dias ou fosfomicina em dose única.</li><li>Pielonefrite: cipro por 7 dias. A gestante é sempre internada, com ceftriaxona e depois cefalexina, 10–14 dias no total.</li><li>Uretrite/cervicite: ceftriaxona 500 mg IM + azitromicina 1 g (PCDT IST).</li><li>Sífilis recente: benzatina 2.400.000 UI em dose única. Latente tardia: 1 dose por semana, por 3 semanas.</li><li>H. pylori: IBP + amoxicilina + claritromicina por 14 dias.</li><li>PBE: ceftriaxona + albumina.</li><li>Meningite: ceftriaxona 2 g 12/12 h ± vanco + dexametasona (+ ampicilina se Listeria).</li><li>KPC: caz-avi 2,5 g 8/8 h em infusão de 2 h.</li><li>Profilaxia cirúrgica: cefazolina 2 g (3 g se 120 kg ou mais).</li></ul>"
+],
+"confIntro": "",
+"conf": [
+{
+"tag": "ok",
+"x": "Confere com as mesmas fontes do completão:<ul class=\"sub\"><li>SBPT 2018 e ATS 2025 (PAC).</li><li>PCDT IST 2022.</li><li>IDSA cUTI 2025.</li><li>IDSA AMR 2024/2026.</li><li>IDSA/SHEA 2021.</li><li>Baveno VII.</li><li>IV Consenso Brasileiro de H. pylori.</li><li>SSC 2026.</li></ul>",
+"key": false
+},
+{
+"tag": "nota",
+"x": "Destaque: aqui a gonorreia já aparece <b>com azitromicina</b>, como no PCDT brasileiro. Na prova, siga este mapa, e não o completão.",
+"key": false
+},
+{
+"tag": "conferir",
+"x": "A extração do PDF embaralhou algumas caixas de alerta (por exemplo, o alerta de esofagite aparece sob \"sulfonamidas\"). O arquivo final está certo? Confira visualmente no PDF. Isso é provavelmente só um efeito da leitura automática.",
+"key": false
+},
+{
+"tag": "ptbr",
+"x": "Em Portugal:<ul class=\"sub\"><li>antibioterapia</li><li>infeção</li><li>IST igual</li><li>\"PBE\" = <b>PBE</b> igual</li><li>amox-clav = <b>amoxicilina + ácido clavulânico</b></li><li>\"pronto-socorro\" = <b>urgência</b></li></ul>",
+"key": false
+}
+],
+"repeat": false
+},
+{
 "id": "2026-11-27_mapa-mental-antibioticoterapia",
 "date": "2026-11-27",
 "title": "Mapa mental: antibioticoterapia",
@@ -3294,7 +3383,7 @@ document.addEventListener('change', e => {
 
 
 // ===== Resumos de aula (pasta oficial de resumos MD9) =====
-const RTAG = { erro: 'Erro', desatualizado: 'Desatualizado', diverge: 'Fontes divergem', conferir: 'Conferir', ptbr: 'Brasil × Portugal', ok: 'Confere' };
+const RTAG = { erro: 'Erro', desatualizado: 'Desatualizado', diverge: 'Fontes divergem', conferir: 'Conferir', ptbr: 'Brasil × Portugal', ok: 'Confere', nota: 'Destaque' };
 let rsFilter = '';
 function rResumos() {
   const key = RESUMOS.flatMap(r => r.conf.filter(c => c.key).map(c => ({ ...c, r })))[0];
