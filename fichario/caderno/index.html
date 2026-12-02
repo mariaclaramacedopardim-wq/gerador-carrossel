@@ -1581,6 +1581,149 @@ const RESUMOS = [
 "repeat": false
 },
 {
+"id": "2026-12-02_aula-pneumonia-miaps",
+"date": "2026-12-02",
+"title": "Aula de pneumonia (MIAPS)",
+"aula": "Pneumonia (MIAPS/CESUPA), resumo da Maria feito no Claude a partir da <b>transcrição da aula</b>, com 16 páginas. No Drive se chama \"Adventista Miaps Pneumonia\". A referência da professora é a SBPT 2018.",
+"tema": "MIAPS · item 2 do FOCO (PAC internada e pneumonia hospitalar). Também toca o item 13 (broncoaspiração) e o item 3 (antibiótico).",
+"essTitle": "O essencial",
+"ess": [
+"<b>Raciocínio:</b><ul class=\"sub\"><li>Suspeita clínica (no idoso, <b>confusão</b> pode ser o único sinal).</li><li>RX <b>PA + perfil</b>, nunca só AP.</li><li>Classificar pelo <b>onde pegou</b> (PAC, hospitalar ≥ 48 h, broncoaspirativa), não pelo desenho do RX.</li><li>CURB-65 define o destino.</li><li>ATB na 1ª hora, com culturas antes.</li><li>Reavaliar em 72 h e passar EV → VO.</li><li>Total de <b>7 dias (aula)</b>.</li></ul>",
+"<b>CURB-65:</b><ul class=\"sub\"><li>Itens: confusão; ureia &gt; 50; FR ≥ 30; PAS &lt; 90 ou PAD ≤ 60; idade ≥ 65.</li><li>Destino: 0–1 casa, 2 enfermaria, ≥ 3 grave (4–5 UTI).</li></ul>",
+"<b>PAC:</b><ul class=\"sub\"><li><b>Casa:</b> amoxicilina (ou doxi/azitro). Com comorbidade: amox-clav + azitro, ou levo.</li><li><b>Enfermaria:</b> ceftriaxona + claritro/azitro, ou levo sozinho.</li><li><b>UTI:</b> ceftriaxona + azitro ou levo.</li><li><b>Grupo de risco</b> (bronquiectasia, imunossuprimido, diálise, institucionalizado…): <b>cefepime ou pip-tazo</b> no lugar da ceftriaxona.</li></ul>",
+"<b>Hospitalar:</b><ul class=\"sub\"><li>Baixo risco: pip-tazo ou cefepime.</li><li>Grave, ATB prévio ou \"voltou\": meropenem + amicacina ± vanco.</li><li><b>Não pular degrau:</b> quem volta após levo ou ceftriaxona vai para pip-tazo, não direto para mero + amica.</li></ul>",
+"<b>Broncoaspirativa:</b><ul class=\"sub\"><li>Comunidade: amox-clav, ou ceftriaxona + azitro, ou amp-sulbactam.</li><li>Abscesso/empiema: amp-sulbactam ou ceftriaxona + clinda, e drenar.</li><li>No hospital: pip-tazo ou mero (já cobrem anaeróbio).</li><li>Caso da aula: idosa de 96 anos que aspirou internada → meropenem sozinho.</li></ul>",
+"<b>Diferenciais que a professora cobrou:</b> TB (árvore em brotamento), TEP (angio-TC) e neoplasia (nódulos, derrame que não resolve).",
+"<b>Laboratório:</b><ul class=\"sub\"><li>A procalcitonina sobe antes e cai rápido: se negativa, ajuda a parar o ATB.</li><li>A PCR é lenta (pico em 48 h).</li><li>Hemoculturas: 2 pares antes do ATB.</li></ul>",
+"<b>Derrame:</b><ul class=\"sub\"><li>Unilateral: toracocentese.</li><li>Empiema/complicado (pH &lt; 7,2, glicose &lt; 60, LDH &gt; 1000, Gram/cultura +, pus): <b>drenar</b>.</li><li>Bilateral: pensar em causa cardíaca.</li><li>Usar os critérios de Light.</li></ul>",
+"<b>Corticoide:</b><ul class=\"sub\"><li>Pode usar, sobretudo com pneumopatia crônica.</li><li>Equivalência: prednisona 5 = metilpred 4 = hidrocortisona 20 = dexa 0,75 mg.</li><li>Alerta da professora: Diprospan mensal causa necrose da cabeça do fêmur, diabetes e HAS.</li></ul>"
+],
+"confIntro": "As correções que o próprio resumo já traz conferem:",
+"conf": [
+{
+"tag": "erro",
+"x": "<b>\"B\" do CURB-65 = \"PAD &lt; 65\" (fala da aula):</b> o certo é <b>PAS &lt; 90 ou PAD ≤ 60</b> (BTS, SBPT 2018). O \"65\" do nome é a idade. Esta é a correção mais importante para a prova.",
+"key": false
+},
+{
+"tag": "diverge",
+"x": "<b>Broncoaspiração \"cobre anaeróbio sempre\" (aula):</b> a ATS/IDSA 2019 e a ATS 2025 não cobrem anaeróbio de rotina; só com abscesso ou empiema. <b>Na prova, siga a professora; na prática, a diretriz.</b>",
+"key": false
+},
+{
+"tag": "erro",
+"x": "<b>\"Todo derrame unilateral → drenar\" (aula):</b> o unilateral pede toracocentese <b>diagnóstica</b>. Só se drena o complicado ou o empiema (BTS 2023).",
+"key": false
+},
+{
+"tag": "diverge",
+"x": "<b>Procalcitonina \"positiva em 2 h\":</b> a literatura diz que sobe em 3–6 h, com pico em 12–24 h. A ideia de que sobe antes da PCR está certa.",
+"key": false
+},
+{
+"tag": "diverge",
+"x": "<b>Duração:</b> a aula dá 7 dias. A SBPT 2018 dá 5–7, e a ATS 2025 dá 3–5 dias com estabilidade. Os 7 dias estão dentro do aceito.",
+"key": false
+},
+{
+"tag": "diverge",
+"x": "<b>\"Meropenem cobre só 30% das Pseudomonas\":</b> provavelmente é o perfil do hospital, não um dado de diretriz. A dupla antipseudomonas só se justifica com resistência local acima de 10% ou paciente grave.",
+"key": false
+},
+{
+"tag": "diverge",
+"x": "<b>Corticoide:</b> a ATS 2025 sugere hidrocortisona 200 mg/dia <b>só na PAC grave</b>, e não na influenza. A aula é mais liberal.",
+"key": false
+},
+{
+"tag": "ok",
+"x": "CURB-65 × PSI, Light, critérios de empiema, equivalência de corticoides e o esquema da enfermaria conferem com a SBPT 2018 e a ATS/IDSA 2019.",
+"key": false
+},
+{
+"tag": "ptbr",
+"x": "Termos de Portugal:<ul class=\"sub\"><li>PAC = <b>PAC</b> igual</li><li>\"pneumonia hospitalar\" = <b>pneumonia nosocomial</b></li><li>RX = <b>radiografia/telerradiografia do tórax</b></li><li>toracocentese = <b>toracocentese</b> igual</li><li>\"dipirona\" = <b>metamizol</b></li><li>CURB-65 igual</li></ul>",
+"key": false
+}
+],
+"repeat": false
+},
+{
+"id": "2026-12-02_aula-antibiotico-miaps",
+"date": "2026-12-02",
+"title": "Aula de antibiótico (MIAPS): o raciocínio da professora",
+"aula": "Antibióticos (MIAPS), resumo da Maria feito no Claude a partir da <b>transcrição da aula</b> (2 partes), com 27 páginas. No Drive se chama \"Adventista Miaps Antibiótico\". <b>É o primeiro resumo de antibiótico baseado na aula da professora</b>: vale como fonte do que ela cobra na prova.",
+"tema": "MIAPS · item 3 do FOCO (antibioticoterapia), com focos dos itens 2, 4 e 5",
+"essTitle": "O essencial (o que a professora cobra)",
+"ess": [
+"<b>Fluxo:</b> foco e germes → onde está (casa, enfermaria, UTI, risco de MDR) → empírico com culturas antes → melhorou em 48–72 h? Se sim, desescalonar e trocar EV → VO. Se não, rever foco, dose e diagnóstico, e escalonar pela cultura. Usar a duração mínima.",
+"<b>Por foco (casa → enfermaria → UTI):</b><ul class=\"sub\"><li><b>Pulmão:</b> amoxicilina → ceftriaxona + azitro (ou levo em monoterapia) → cefepime/pip-tazo/mero ± amicacina, e vanco ou linezolida se houver MRSA.</li><li><b>Urina:</b> nitrofurantoína/fosfomicina (cistite) ou cipro guiado por cultura (pielo leve) → ceftriaxona → <b>ertapenem</b> (ITU de repetição, idoso acamado, reinternação há menos de 30 dias).</li><li>Se a cultura vier <b>ESBL negativa, desescalonar é obrigatório</b>.</li><li>Pseudomonas: meropenem.</li><li><b>Pele, a \"escadinha\":</b> cefalexina (UBS) → oxacilina (internação) → ceftarolina sem melhora em 48–72 h (MRSA comunitário). MRSA hospitalar: vanco.</li><li><b>Pé diabético:</b> a oxacilina sozinha <b>não</b> serve. Ceftriaxona + clinda; o \"esquema clássico\" é <b>cefepime + clindamicina</b>; ou pip-tazo.</li><li><b>SNC:</b> ceftriaxona 2 g 12/12 h ± vanco (+ ampicilina se Listeria) + dexametasona 10 mg 6/6 h por 4 dias. Pós-neurocirurgia: vanco + meropenem.</li><li><b>Abdome:</b> ceftriaxona + metronidazol. No grave, pip-tazo ou mero (aí tirar o metronidazol).</li><li><b>Sangue/cateter:</b> oxacilina se MSSA. Vanco ou dapto (melhor que linezolida no sangue). Retirar o cateter.</li><li><b>C. difficile:</b></li><li>Colher toxina se houver 3 ou mais evacuações líquidas em 24 h.</li><li>1ª escolha: vanco VO 125 mg 6/6 h por 10 dias.</li><li>Fulminante: vanco VO 500 mg + metronidazol EV.</li><li>Metronidazol VO só se faltar vanco oral.</li><li><b>Neutropenia febril:</b> cefepime em até 1 h. Vanco só com critério. Meropenem se ESBL ou choque. Febre por 4–7 dias: pensar em fungo.</li></ul>",
+"<b>Classes, na fala dela:</b><ul class=\"sub\"><li><b>Ceftriaxona</b> = \"a queridinha\". <b>Pip-tazo</b> = \"feijão diário\" da enfermaria.</li><li>Oxacilina só para MSSA.</li><li>Cefepime: neurotóxico, ajustar no rim.</li><li>Ertapenem não pega Pseudomonas.</li><li>Clinda é bacteriostática (não usar sozinha no pulmão) e tem o maior risco de C. diff.</li><li>Metronidazol é o mais *específico* para anaeróbio; efeito antabuse.</li><li>Vanco: nefro e ototóxica, homem vermelho (infundir devagar).</li><li>Macrolídeo: os 3 atípicos; claritro EV causa flebite.</li><li>Amicacina \"potencializa\" a cobertura de Pseudomonas, sempre associada.</li><li>Quinolona: levo é \"respiratória\" (monoterapia); cipro é urina/Pseudomonas; não usar abaixo de 18 anos nem em gestante.</li><li>Linezolida = pulmão (Lung), dapto = sangue.</li><li>Polimixina B: \"último padrão\"; não pega Proteus, Serratia, Morganella nem Stenotrophomonas.</li></ul>",
+"<b>Caso da aula (prova):</b> pneumonia em tratamento + bacteremia por MRSA de cateter no D4–D5. Escolher algo que cubra os dois focos (ex.: vanco), porque a dapto não trata pulmão, e retirar o cateter.",
+"<b>Alerta da professora:</b> benzatina \"de 15 em 15 dias\" para artralgia no idoso não faz sentido. A profilaxia secundária de febre reumática é 1.200.000 UI a cada 21 dias.",
+"\"O mecanismo <b>não cai na prova</b>\" (palavra da professora)."
+],
+"confIntro": "O próprio resumo já traz as correções da professora contra as diretrizes. Conferi e concordo com todas:",
+"conf": [
+{
+"tag": "diverge",
+"x": "<b>Ceftarolina \"só MRSA comunitário\":</b> ela é ativa contra MRSA de qualquer origem. As indicações aprovadas é que são comunitárias, e no hospital a 1ª linha segue vanco, linezolida ou dapto. <b>Na prova da professora: ceftarolina = MRSA comunitário.</b>",
+"key": false
+},
+{
+"tag": "erro",
+"x": "(transcrição) <b>Imipenem:</b> a cilastatina não serve \"para a biodisponibilidade\": ela impede que a desidropeptidase renal degrade o imipenem. E os carbapenêmicos <b>reduzem</b> o limiar convulsivo; não o aumentam.",
+"key": false
+},
+{
+"tag": "diverge",
+"x": "<b>\"ESBL = resistente a quinolona\":</b> a quinolona não faz parte da definição. A resistência vem junto com frequência, mas confira no antibiograma.",
+"key": false
+},
+{
+"tag": "diverge",
+"x": "<b>Cipro na cistite:</b> a 1ª escolha é nitrofurantoína ou fosfomicina. A professora disse \"guiado por cultura\", o que é coerente.",
+"key": false
+},
+{
+"tag": "diverge",
+"x": "<b>Meropenem + amicacina na PAH:</b> a IDSA/ATS 2016 só indica dupla antipseudomonas com risco de MDR ou resistência local acima de 10%. Desescalonar para uma droga após o antibiograma.",
+"key": false
+},
+{
+"tag": "diverge",
+"x": "<b>Stenotrophomonas e polimixina:</b> não está na lista clássica de resistência intrínseca, mas na prática não se conta com a polimixina para ela. Tratar com SMX-TMP.",
+"key": false
+},
+{
+"tag": "diverge",
+"x": "<b>Pé diabético × Pseudomonas:</b> a IWGDF/IDSA 2023 não cobre de rotina, mas cobre em clima quente com pé macerado. Belém se encaixa, então o esquema da aula é coerente.",
+"key": false
+},
+{
+"tag": "diverge",
+"x": "<b>Vancomicina:</b> a prática local é o vale de 15–20; a ASHP/IDSA 2020 prefere AUC 400–600.",
+"key": false
+},
+{
+"tag": "diverge",
+"x": "(meu acréscimo) <b>Tricomoníase:</b> \"2 g VO dose única\" é aceito, mas o CDC 2021 prefere <b>500 mg 12/12 h por 7 dias na mulher</b>. O PCDT IST aceita os dois.",
+"key": false
+},
+{
+"tag": "ok",
+"x": "A tabela de ajuste renal confere com o Sanford e as bulas: ceftarolina 400/300/200 mg, amicacina por intervalo, polimixina B sem ajuste.",
+"key": false
+},
+{
+"tag": "ptbr",
+"x": "Termos de Portugal:<ul class=\"sub\"><li><b>antibioterapia</b></li><li><b>infeção</b></li><li>UBS = <b>centro de saúde / USF</b></li><li>UPA/PS = <b>urgência</b></li><li>\"desescalonar\" = <b>descalação/desescalada terapêutica</b></li><li>CCIH = <b>PPCIRA</b></li></ul>",
+"key": false
+}
+],
+"repeat": false
+},
+{
 "id": "2026-11-27_revisao-gabarito-comentado",
 "date": "2026-11-27",
 "title": "Revisão: 34 questões com gabarito comentado (10 casos)",
