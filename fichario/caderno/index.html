@@ -708,6 +708,10 @@ body.focus .main-inner{max-width:860px!important;margin:0 auto!important;padding
 .focus-bar{display:flex;align-items:center;gap:14px}
 .focus-bar .eyebrow{flex:1;min-width:0}
 /* flashcards que viram */
+.flipcard.img{height:auto;aspect-ratio:1/1;max-height:78vh;margin:0 auto}
+.flipcard.img .face.back{padding:0!important;background:#fbf4ea!important;overflow:hidden}
+.flipcard.img .face.back img{width:100%;height:100%;object-fit:contain;display:block}
+
 .flipstage{perspective:1600px;max-width:620px;margin:0 auto;width:100%}
 .flipcard{position:relative;height:340px;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.2,.75,.2,1);cursor:pointer}
 .flipcard.v{transform:rotateY(180deg)}
@@ -1125,6 +1129,19 @@ const CONJUNTOS = [
 
 // Flashcards por tema: [frente, verso]
 const FLASH = {
+ mnemo:[
+  ["Vancomicina","","mnemonicos/vancomicina.jpg"],
+  ["Penicilinas","","mnemonicos/penicilinas.jpg"],
+  ["Cefalosporinas","","mnemonicos/cefalosporinas.jpg"],
+  ["Clindamicina","","mnemonicos/clindamicina.jpg"],
+  ["Aminoglicosídeos","","mnemonicos/aminoglicosideos.jpg"],
+  ["Carbapenêmicos","","mnemonicos/carbapenemicos.jpg"],
+  ["Tetraciclinas","","mnemonicos/tetraciclinas.jpg"],
+  ["Linezolida e daptomicina","","mnemonicos/linezolida-daptomicina.jpg"],
+  ["Macrolídeos","","mnemonicos/macrolideos.jpg"],
+  ["Sulfametoxazol + trimetoprim","","mnemonicos/smx-tmp.jpg"],
+  ["H2FPEF (IC com FE preservada)","","mnemonicos/h2fpef.jpg"],
+ ],
  acidobase:[
   ["Fórmula de Winter","pCO₂ esperada = 1,5 × HCO₃⁻ + 8 (± 2). Fora disso = distúrbio respiratório associado."],
   ["Ânion gap: fórmula e normal","AG = Na⁺ − (Cl⁻ + HCO₃⁻). Normal ≈ 8–12. AG alto: GOLD MARK (glicóis, oxoprolina, L-lactato, D-lactato, metanol, aspirina, IRA/uremia, cetoacidose)."],
@@ -1323,7 +1340,7 @@ const MAPA_TEMAS = {
  "miaps-1-12":["insulina","sodio"],"miaps-2-0":["insulina"],"miaps-2-1":["aps","geriatria","mental"],
 };
 
-const NOMES_TEMAS = {acidobase:"Ácido-base",sodio:"Sódio",potassio:"Potássio",insulina:"Diabetes e insulina",sepse:"Sepse",atb:"Antibióticos",
+const NOMES_TEMAS = {mnemo:"Mnemônicos de antibióticos",acidobase:"Ácido-base",sodio:"Sódio",potassio:"Potássio",insulina:"Diabetes e insulina",sepse:"Sepse",atb:"Antibióticos",
  pneumonia:"Pneumonia",itu:"ITU",pele:"Pele e partes moles",sca:"SCA",ic:"Insuficiência cardíaca",geriatria:"Geriatria",mental:"Saúde mental",
  hemostasia:"Trombose e transfusão",riscos:"Riscos assistenciais",has:"Hipertensão",prenatal:"Pré-natal",tireoide:"Tireoide",ira:"IRA",
  sutura:"Sutura e feridas",pneumotorax:"Pneumotórax",iot:"Via aérea",urolitiase:"Urolitíase",abdome:"Abdome agudo",puericultura:"Puericultura",
@@ -1378,7 +1395,7 @@ function bignum(center, p, sub) { return `<div class="bignum"><b>${center}</b><s
 // ---------- o que já foi estudado ----------
 function allGroups() { const r = []; for (const k of ['osce', 'miaps']) for (const s of CHK[k].sections) for (const g of s.groups) r.push(g); return r; }
 function gState(g) { let c = 0; g.items.forEach((_, i) => { if (S.chk[g.id + '-' + i]) c++; }); return { c, n: g.items.length }; }
-function temasEstudados() { const t = new Set(); for (const g of allGroups()) if (gState(g).c > 0) (MAPA_TEMAS[g.id] || []).forEach(x => t.add(x)); return t; }
+function temasEstudados() { const t = new Set(['mnemo']); for (const g of allGroups()) if (gState(g).c > 0) (MAPA_TEMAS[g.id] || []).forEach(x => t.add(x)); return t; }
 const trilhaPronta = (t, est) => t.temas.some(x => est.has(x));
 
 // ---------- aba Checklist ----------
@@ -1531,14 +1548,14 @@ document.addEventListener('click', e => {
 let DECK = null, FI = 0, VIRADO = false, FT = 'todos', FOPEN = false;
 function buildDeck() {
   const est = [...temasEstudados()].filter(t => FLASH[t]); let cards = [];
-  est.forEach(t => { if (FT !== 'todos' && FT !== t) return; FLASH[t].forEach((c, i) => cards.push({ k: t + '-' + i, t, f: c[0], v: c[1] })); });
+  est.forEach(t => { if (FT !== 'todos' && FT !== t) return; FLASH[t].forEach((c, i) => cards.push({ k: t + '-' + i, t, f: c[0], v: c[1], img: c[2] })); });
   cards = shuffle(cards); const w = c => { const r = S.fl[c.k]; return r ? (r.b || 0) - (r.o || 0) : .5; };
   cards.sort((a, b) => w(b) - w(a)); DECK = cards; FI = 0; VIRADO = false;
 }
 const reforcar = t => FLASH[t].filter((_, i) => { const r = S.fl[t + '-' + i]; return r && (r.b || 0) > (r.o || 0); }).length;
 function rFlash() {
   const v = $('#v-flashcards'), est = [...temasEstudados()].filter(t => FLASH[t]);
-  if (FOPEN) { v.innerHTML = deckHTML(); return; }
+  if (FOPEN) { v.innerHTML = deckHTML(); preload(); return; }
   if (!est.length) { v.innerHTML = `<div class="card"><p class="empty">Os flashcards saem dos temas que você marca no checklist. Marque um tema e ele aparece aqui.</p><div class="row" style="justify-content:center"><a class="btn primary" href="#checklist">Abrir checklist</a></div></div>`; return; }
   const total = est.reduce((s, t) => s + FLASH[t].length, 0), rf = est.reduce((s, t) => s + reforcar(t), 0);
   v.innerHTML = `
@@ -1554,12 +1571,13 @@ function deckHTML() {
     <div class="run-dots" aria-hidden="true">${DECK.map((_, i) => `<i class="${i < FI ? 'r-ok' : ''} ${i === FI ? 'cur' : ''}"></i>`).join('')}</div>`;
   if (FI >= DECK.length) return head + `<div class="card"><p class="empty">Rodada completa: ${DECK.length} cards. Os que você errou voltam primeiro na próxima.</p><div class="row" style="justify-content:center"><button class="primary" data-fl="nova">Nova rodada</button><button data-fl="sair">Voltar aos temas</button></div></div>`;
   const c = DECK[FI];
-  return head + `<div class="flipstage"><div class="flipcard ${VIRADO ? 'v' : ''}" id="flip" role="button" tabindex="0" aria-label="Virar o card">
+  return head + `<div class="flipstage"><div class="flipcard ${VIRADO ? 'v' : ''} ${c.img ? 'img' : ''}" id="flip" role="button" tabindex="0" aria-label="Virar o card">
       <div class="card fc face front"><span class="eyebrow">${esc(NOMES_TEMAS[c.t] || c.t)}</span>${esc(c.f)}<span class="hint">toque para virar</span></div>
-      <div class="card fc face back"><span class="eyebrow">${esc(c.f)}</span><div class="ans">${esc(c.v)}</div></div></div>
+      <div class="card fc face back">${c.img ? `<img src="${c.img}" alt="Mnemônico: ${esc(c.f)}" loading="eager">` : `<span class="eyebrow">${esc(c.f)}</span><div class="ans">${esc(c.v)}</div>`}</div></div>
     <div class="fc-btns ${VIRADO ? '' : 'hide'}"><button class="danger" data-fl="b">Errei</button><button class="primary" data-fl="o">Acertei</button></div>
     <p class="small muted fc-count">${FI + 1} de ${DECK.length}</p></div>`;
 }
+function preload() { const n = DECK && DECK[FI + 1]; if (n && n.img) { const i = new Image(); i.src = n.img; } }
 function flip() { VIRADO = !VIRADO; $('#flip').classList.toggle('v', VIRADO); document.querySelector('.fc-btns').classList.toggle('hide', !VIRADO); }
 document.addEventListener('click', e => {
   if (e.target.closest('#flip')) { flip(); return; }
